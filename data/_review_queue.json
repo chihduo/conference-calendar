@@ -6,7 +6,16 @@
     "reason": "multiple-candidates",
     "severity": "action",
     "detail": "researchr offers 2 dates for \"submission\" (2026-10-15 \"Spotlights Submission\"; 2026-05-21 \"Full papers due\") - not written",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "seen_at": "2026-11-30T13:45:15.360Z"
+  },
+  {
+    "conference": "cp",
+    "edition": "cp-2027",
+    "kind": "abstract",
+    "reason": "estimate-unconfirmed",
+    "severity": "action",
+    "detail": "estimated 2027-03-01 is 90 day(s) away and still unconfirmed - check the official CFP",
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "icalp",
@@ -15,7 +24,7 @@
     "reason": "guard",
     "severity": "action",
     "detail": "submission (2026-09-15) precedes abstract (2027-02-03)",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "icaps",
@@ -24,7 +33,7 @@
     "reason": "guard",
     "severity": "acknowledged",
     "detail": "abstract: 2024-10-25 is after the conference start 2024-09-09",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "icaps",
@@ -33,7 +42,7 @@
     "reason": "guard",
     "severity": "acknowledged",
     "detail": "submission: 2024-11-01 is after the conference start 2024-09-09",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "icfp",
@@ -42,7 +51,7 @@
     "reason": "wrong-venue",
     "severity": "acknowledged",
     "detail": "WikiCFP \"ICFP 2022\" is \"https://icfp22.sigplan.org/\" (similarity 0) - discarded, not the same conference",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "iclr",
@@ -51,7 +60,7 @@
     "reason": "wrong-venue",
     "severity": "acknowledged",
     "detail": "WikiCFP \"ICLR 2025\" is \"Call for Workshops\" (similarity 0) - discarded, not the same conference",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "icse",
@@ -60,7 +69,7 @@
     "reason": "wrong-venue",
     "severity": "action",
     "detail": "WikiCFP \"ICSE 2026\" is \"2026 3rd International Conference on Intelligent Communication, Sensing and Electromagnetics\" (similarity 0) - discarded, not the same conference",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "ijcar",
@@ -68,8 +77,8 @@
     "kind": "abstract",
     "reason": "estimate-unconfirmed",
     "severity": "action",
-    "detail": "estimated 2027-02-05 is 68 day(s) away and still unconfirmed - check the official CFP",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "detail": "estimated 2027-02-05 is 66 day(s) away and still unconfirmed - check the official CFP",
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "kr",
@@ -78,7 +87,7 @@
     "reason": "guard",
     "severity": "action",
     "detail": "notification (2027-04-12) precedes submission (2027-04-28)",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "kr",
@@ -86,8 +95,8 @@
     "kind": "abstract",
     "reason": "estimate-unconfirmed",
     "severity": "action",
-    "detail": "estimated 2027-02-07 is 70 day(s) away and still unconfirmed - check the official CFP",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "detail": "estimated 2027-02-07 is 68 day(s) away and still unconfirmed - check the official CFP",
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "kr",
@@ -95,8 +104,8 @@
     "kind": "submission",
     "reason": "estimate-unconfirmed",
     "severity": "action",
-    "detail": "estimated 2027-02-12 is 75 day(s) away and still unconfirmed - check the official CFP",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "detail": "estimated 2027-02-12 is 73 day(s) away and still unconfirmed - check the official CFP",
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "popl",
@@ -105,7 +114,7 @@
     "reason": "conflict",
     "severity": "action",
     "detail": "hand-entered 2026-11-20 vs 2026-11-30 from researchr (10d) - confirm which is right",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "sas",
@@ -114,7 +123,7 @@
     "reason": "wrong-venue",
     "severity": "acknowledged",
     "detail": "WikiCFP \"SAS 2026\" is \"Animate Experience - The 37th Annual Conference of the Society for Animation Studies\" (similarity 0) - discarded, not the same conference",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "uai",
@@ -122,8 +131,8 @@
     "kind": "submission",
     "reason": "estimate-unconfirmed",
     "severity": "action",
-    "detail": "estimated 2027-02-24 is 87 day(s) away and still unconfirmed - check the official CFP",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "detail": "estimated 2027-02-24 is 85 day(s) away and still unconfirmed - check the official CFP",
+    "seen_at": "2026-11-30T13:45:15.360Z"
   },
   {
     "conference": "vmcai",
@@ -132,6 +141,6 @@
     "reason": "multiple-candidates",
     "severity": "action",
     "detail": "researchr offers 3 dates for \"artifact_submission\" (2026-10-10 \"Artifact Smoke Test Response\"; 2026-10-07 \"Artifact Smoke Test Notification\"; 2026-09-30 \"Artifact Submission\") - not written",
-    "seen_at": "2026-11-29T11:59:02.202Z"
+    "seen_at": "2026-11-30T13:45:15.360Z"
   }
 ]
