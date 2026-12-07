@@ -20,12 +20,17 @@ editions:
     dates: TBD
     status: announced
     milestones:
-      - kind: submission
+      - kind: abstract
         confidence: announced
-        date: 2027-04-14
+        date: 2027-04-26
         time: '23:59:59'
         source_url: https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/AI/ecai.yml
-      - {kind: abstract, confidence: unknown}
+      - kind: submission
+        confidence: announced
+        date: 2027-04-30
+        time: '23:59:59'
+        source_url: https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/AI/ecai.yml
+        needs_review: true
       - {kind: notification, confidence: unknown}
       - {kind: camera_ready, confidence: unknown}
       - {kind: registration, confidence: unknown}
