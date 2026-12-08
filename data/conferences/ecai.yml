@@ -31,10 +31,12 @@ editions:
         time: '23:59:59'
         source_url: https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/AI/ecai.yml
         needs_review: true
-      - {kind: notification, confidence: unknown}
-      - {kind: camera_ready, confidence: unknown}
+      - {kind: notification, confidence: announced, date: 2027-06-11, source_url: http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204747}
+      - {kind: camera_ready, confidence: announced, date: 2027-06-30, source_url: http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=204747}
       - {kind: registration, confidence: unknown}
     link: https://ecai2027.org/
+    start_date: 2027-10-02
+    end_date: 2027-10-07
   - year: 2026
     id: ecai-2026
     timezone: UTC-12
