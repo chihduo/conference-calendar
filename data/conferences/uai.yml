@@ -19,6 +19,7 @@ editions:
       - {kind: notification, date: 2027-04-22, confidence: estimated, derived_from: uai-2026/notification}
       - {kind: camera_ready, date: 2027-07-07, confidence: estimated, derived_from: uai-2026/camera_ready}
       - {kind: registration, confidence: unknown}
+    link: https://www.auai.org/uai2027/
   - year: 2026
     id: uai-2026
     timezone: AoE
