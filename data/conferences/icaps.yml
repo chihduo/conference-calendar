@@ -5,6 +5,21 @@ sources:
   - {tier: 1, adapter: ccfddl, ref: conference/AI/icaps.yml}
   - {tier: 3, adapter: wikicfp}
 editions:
+  - year: 2028
+    id: icaps-2028
+    timezone: AoE
+    place: TBD
+    status: estimated
+    needs_review: true
+    dates: Jun 25-30, 2028 (estimated)
+    start_date: 2028-06-25
+    end_date: 2028-06-30
+    milestones:
+      - {kind: abstract, date: 2027-12-06, confidence: estimated, derived_from: icaps-2027/abstract}
+      - {kind: submission, date: 2027-12-13, confidence: estimated, derived_from: icaps-2027/submission}
+      - {kind: notification, date: 2028-02-11, confidence: estimated, derived_from: icaps-2027/notification}
+      - {kind: camera_ready, date: 2028-02-28, confidence: estimated, derived_from: icaps-2027/camera_ready}
+      - {kind: registration, confidence: unknown}
   - year: 2027
     id: icaps-2027
     timezone: AoE
