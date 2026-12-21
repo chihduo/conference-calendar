@@ -7,7 +7,7 @@ const rankCls = (v) => 'rank r-' + (v === 'A*' ? 'astar' : (v || 'unranked').toL
 
 const state = {
   view: 'deadlines',
-  areas: new Set(), ranks: new Set(), q: '',
+  areas: new Set(), ranks: new Set(), q: '', conference: null,
   showPast: false, showEstimated: true, onlyMine: false,
 };
 
@@ -51,6 +51,7 @@ function nextMilestoneFor(now) {
 }
 
 function passesFilter(c) {
+  if (state.conference && c.id !== state.conference.id) return false;
   if (state.areas.size && !c.areas.some((a) => state.areas.has(a))) return false;
   if (state.ranks.size && !state.ranks.has(c.rank?.value)) return false;
   if (state.q) {
@@ -125,18 +126,35 @@ function badges(c) {
 }
 
 /* ---------- views ---------- */
-function renderDeadlines(root, now) {
-  const subs = submissionsByVenue();
-  if (!subs.size) state.onlyMine = false;   // the toggle is hidden with nothing tracked
+/* The label is a native keyboard target. The rest of the entry does the
+   same thing unless the click already belongs to a link or control. */
+function eventLabel(entry, c, cls, text) {
+  if (state.conference) return el('span', cls, text);
+  const button = el('button', cls + ' event-filter', text);
+  button.type = 'button';
+  button.title = `只看 ${c.name} 的里程碑`;
+  button.setAttribute('aria-label', `${text}，${button.title}`);
+  const select = () => {
+    state.conference = c;
+    render();
+    // A long list can shrink until the clear button sits behind the sticky header.
+    const clear = $('.conference-filter');
+    clear.focus({ preventScroll: true });
+    clear.scrollIntoView?.({ block: 'center' });
+  };
+  button.onclick = select;
+  entry.classList.add('filterable');
+  entry.onclick = (ev) => {
+    if (ev.defaultPrevented || ev.target.closest('a, button, input, select, textarea, label, [role="button"], [role="link"]')) return;
+    if (window.getSelection()?.isCollapsed === false) return;
+    select();
+  };
+  return button;
+}
+
+function renderDeadlines(root, now, all, subs) {
   const nextFor = nextMilestoneFor(now);
-  const all = events()
-    .filter((x) => passesFilter(x.c))
-    .filter((x) => !state.onlyMine || subs.has(x.e.id));
-  const shown = all.filter((x) => {
-    if (!state.showPast && x.t < now) return false;
-    if (!state.showEstimated && x.m.confidence === 'estimated') return false;
-    return true;
-  });
+  const shown = all.filter((x) => state.showPast || x.t >= now);
   const pastCount = all.filter((x) => x.t < now).length;
 
   if (pastCount && !state.showPast) {
@@ -190,7 +208,7 @@ function renderDeadlines(root, now) {
     if (e.link) { const a = el('a', null, `${c.name} ${e.year}`); a.href = e.link; a.target = '_blank'; a.rel = 'noopener'; name.appendChild(a); }
     else name.textContent = `${c.name} ${e.year}`;
     what.appendChild(name);
-    what.appendChild(el('span', 'mkind', m.label));
+    what.appendChild(eventLabel(row, c, 'mkind', m.label));
     if (m.confidence === 'estimated') {
       /* An estimate far out is fine; one about to arrive unconfirmed is a risk,
          so it says so rather than looking like any other date. */
@@ -461,8 +479,8 @@ function renderSubscribe(root) {
    the calendar, and the next deadline you actually have to write towards. */
 const SUBMIT_KINDS = new Set(['abstract', 'submission']);
 
-function renderNextUp(root, now) {
-  const upcoming = events().filter((x) => passesFilter(x.c) && x.t > now);
+function renderNextUp(root, now, all) {
+  const upcoming = all.filter((x) => x.t > now);
   if (!upcoming.length) return;
   const next = upcoming[0];
   const nextSubmit = upcoming.find((x) => SUBMIT_KINDS.has(x.m.kind));
@@ -470,7 +488,7 @@ function renderNextUp(root, now) {
   const line = (label, ev) => {
     const box = el('div', 'nextup');
     box.appendChild(el('span', 'lbl', label));
-    box.appendChild(el('span', 'big', `${ev.c.name} ${ev.e.year} — ${ev.m.label}`));
+    box.appendChild(eventLabel(box, ev.c, 'big', `${ev.c.name} ${ev.e.year} — ${ev.m.label}`));
     box.appendChild(Object.assign(el('span', 'dt'), { textContent: ev.m.date }));
     const cd = countdown(ev.t, now);
     box.appendChild(Object.assign(el('span', cd.cls || 'cd'), { textContent: cd.txt }));
@@ -953,7 +971,7 @@ function personalICS(subs, idx) {
 }
 
 /* ---------- chrome ---------- */
-function renderFilters(root) {
+function renderFilters(root, hasSubmissions) {
   const bar = el('div', 'filters');
   const mk = (label, set, val) => {
     const c = el('span', 'chip' + (set.has(val) ? ' on' : ''), label);
@@ -967,9 +985,16 @@ function renderFilters(root) {
   q.oninput = (ev) => { state.q = ev.target.value; render({ keepFocus: 'search' }); };
   bar.appendChild(q);
 
+  if (state.conference) {
+    const clear = el('button', 'chip on conference-filter', `只看 ${state.conference.name} ×`);
+    clear.title = `清除 ${state.conference.name} 的會議篩選`;
+    clear.setAttribute('aria-label', clear.title);
+    clear.onclick = () => { state.conference = null; render(); };
+    bar.appendChild(clear);
+  }
+
   const toggles = [['showPast', '顯示已過期'], ['showEstimated', '顯示推估']];
-  if (loadSubs().length) toggles.unshift(['onlyMine', '只看我的投稿']);
-  else state.onlyMine = false;
+  if (hasSubmissions) toggles.unshift(['onlyMine', '只看我的投稿']);
   for (const [key, label] of toggles) {
     const lab = el('label', 'toggle');
     const cb = el('input'); cb.type = 'checkbox'; cb.checked = state[key];
@@ -991,10 +1016,17 @@ function render(opts = {}) {
     return b;
   }));
   const root = $('#main'); root.replaceChildren();
-  if (state.view !== 'submissions') { renderNextUp(root, now); renderFilters(root); }
   if (state.view === 'submissions') { renderSubmissions(root, now); return; }
+  // The summary and the timeline must offer the same set of events to click.
+  const subs = submissionsByVenue();
+  if (!subs.size) state.onlyMine = false;
+  const all = events().filter(({ c, e, m }) => passesFilter(c)
+    && (!state.onlyMine || subs.has(e.id))
+    && (state.showEstimated || m.confidence !== 'estimated'));
+  renderNextUp(root, now, all);
+  renderFilters(root, subs.size > 0);
   renderReviewQueue(root);
-  if (state.view === 'deadlines') renderDeadlines(root, now);
+  if (state.view === 'deadlines') renderDeadlines(root, now, all, subs);
   else renderConferences(root, now);
   renderSubscribe(root);
 

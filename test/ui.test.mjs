@@ -72,6 +72,52 @@ console.log('\n=== 刪光之後 ===');
   dom.window.close();
 }
 
+console.log('\n=== 點選里程碑篩選會議 ===');
+{
+  const { dom, window: w } = boot();
+  const $ = (s) => w.document.querySelector(s);
+  const all = (s) => [...w.document.querySelectorAll(s)];
+  const tab = (name) => all('.tab').find((t) => t.textContent === name).click();
+  const names = () => all('.row .cname').map((n) => n.textContent);
+  const search = () => $('.filters input[type=search]');
+  tab('截稿時間軸');
+  search().value = 'fm';
+  search().dispatchEvent(new w.Event('input'));
+  const before = names();
+  const expected = before.filter((n) => n.startsWith('VMCAI '));
+  const row = all('.row').find((r) => r.querySelector('.cname').textContent === 'VMCAI 2027');
+  const link = row.querySelector('a');
+  const follow = link.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+  check('官網連結照常開啟，不套用篩選', follow && link.isConnected && !$('.conference-filter'));
+
+  const date = row.querySelector('.dt');
+  w.getSelection().selectAllChildren(date);
+  date.click();
+  check('選取日期文字時不篩選', row.isConnected && !$('.conference-filter'));
+  w.getSelection().removeAllRanges();
+  date.querySelector('b').click();
+  check('點列內的星期，保留同一會議各屆的里程碑',
+        new Set(expected).size === 2 && expected.length < before.length && names().join() === expected.join());
+  check('上方摘要同步篩選', !!$('.nextup') && all('.nextup .big').every((n) => n.textContent.startsWith('VMCAI ')));
+  check('焦點移到可清除的會議篩選', $('.conference-filter') === w.document.activeElement &&
+        $('.conference-filter').textContent.includes('VMCAI'));
+  tab('依會議');
+  check('依會議沿用同一個篩選', all('.card h3').length === 1 && $('.card h3').textContent.includes('VMCAI'));
+  tab('截稿時間軸');
+  $('.conference-filter').click();
+  check('清除後還原原本的搜尋結果', search().value === 'fm' && names().join() === before.join());
+
+  const label = $('.row button.mkind');
+  const name = label.closest('.row').querySelector('.cname').textContent.split(' ')[0];
+  label.click();
+  check('里程碑按鈕也可以篩選', names().length > 0 && names().every((n) => n.startsWith(name + ' ')));
+  $('.conference-filter').click();
+  const next = $('.nextup .big').textContent.split(' ')[0];
+  $('.nextup').click();
+  check('點上方摘要也可以篩選', names().length > 0 && names().every((n) => n.startsWith(next + ' ')));
+  dom.window.close();
+}
+
 console.log('\n=== 與我無關的列要灰掉 ===');
 {
   const html = fixturePage();

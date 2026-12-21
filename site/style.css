@@ -49,6 +49,12 @@ h1 { font-size: 16px; margin: 0; font-weight: 620; letter-spacing: -.012em; }
 .tab:hover { color: var(--ink); }
 .tab.on { color: var(--petrol); border-bottom-color: var(--petrol); font-weight: 620; }
 
+/* The milestone button shares its entry's typography and hover area. */
+.filterable { cursor: pointer; }
+.event-filter { border: 0; padding: 0; background: none; font: inherit; color: inherit;
+                text-align: left; cursor: pointer; }
+.event-filter:hover { text-decoration: underline; text-underline-offset: 2px; }
+
 /* ---- summary strip: the one thing to know before the detail ---- */
 .nextup { background: var(--petrol-soft); border: 1px solid var(--line); border-left: 3px solid var(--petrol);
           border-radius: 3px; padding: 11px 15px; margin: 18px 0 4px; display: flex; gap: 13px;
