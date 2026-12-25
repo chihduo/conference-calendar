@@ -67,9 +67,9 @@ editions:
     timezone: AoE
     milestones:
       - kind: abstract
-        date: 2024-09-24
+        date: 2024-09-25
         confidence: announced
-        source_url: http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=182844
+        source_url: https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/SE/icst.yml
         time: '23:59:59'
         needs_review: true
       - {kind: submission, date: 2024-10-02, confidence: announced, source_url: http://www.wikicfp.com/cfp/servlet/event.showcfp?eventid=182844}
